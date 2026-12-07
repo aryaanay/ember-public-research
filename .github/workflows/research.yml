@@ -1,0 +1,35 @@
+name: SPY paper research
+on:
+  schedule:
+    - cron: '23 22 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: spy-paper-research
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read triggering source
+        run: |
+          git init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Verify and calculate
+        run: |
+          python3 -B -m unittest test_orb
+          python3 -B orb_feed.py
+          cat latest.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Save public report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git add -- latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh SPY paper research'
+          export GIT_PUSH_AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git --config-env=http.https://github.com/.extraheader=GIT_PUSH_AUTH push origin HEAD:main
