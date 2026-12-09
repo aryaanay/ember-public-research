@@ -3,10 +3,10 @@
     "SPY"
   ],
   "minutes": 15,
-  "last": "2026-12-04",
+  "last": "2026-12-07",
   "status": "SPY completed-session research; chronological holdout",
   "historical_sessions": 9,
-  "forward_sessions": 9,
+  "forward_sessions": 10,
   "historical": {
     "rows": [
       [
@@ -302,6 +302,10 @@
       [
         "2026-12-04",
         98.16404075594127
+      ],
+      [
+        "2026-12-07",
+        98.16404075594127
       ]
     ],
     "activity": [
@@ -499,6 +503,10 @@
       [
         "2026-12-04",
         97.37071923579131
+      ],
+      [
+        "2026-12-07",
+        97.37071923579131
       ]
     ],
     "activity": [
@@ -652,5 +660,5 @@
     }
   },
   "limitations": "One month of delayed public bars; half days skipped; holdout is historical; no profitability claim.",
-  "checked": "2026-12-08T07:46:17.602495+00:00"
+  "checked": "2026-12-09T06:52:50.428066+00:00"
 }
